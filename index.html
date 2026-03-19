@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Прототип каталога</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <div class="background-orb orb-a" aria-hidden="true"></div>
+  <div class="background-orb orb-b" aria-hidden="true"></div>
+
+  <header class="topbar reveal">
+    <div class="brand">
+      <span class="brand-mark">C</span>
+      <div class="brand-copy">
+        <p class="brand-title">Cataloga</p>
+        <p class="brand-subtitle">Весенняя подборка 2026</p>
+      </div>
+    </div>
+
+    <nav class="top-links">
+      <a href="#">Главная</a>
+      <a href="#">Коллекции</a>
+      <a href="#">О бренде</a>
+    </nav>
+
+    <button class="primary-btn">Запросить прайс</button>
+  </header>
+
+  <main class="page">
+    <section class="hero reveal">
+      <div class="hero-copy">
+        <p class="eyebrow">Прототип для презентации</p>
+        <h1>Красивый и простой каталог для современного ассортимента.</h1>
+        <p>
+          Чистая витрина с выразительной подачей, быстрыми фильтрами и
+          адаптивной сеткой, готовая к показу клиенту.
+        </p>
+        <div class="hero-actions">
+          <button class="primary-btn" id="exploreBtn">Смотреть каталог</button>
+          <button class="ghost-btn">Скачать PDF</button>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <p class="panel-title">Коротко о каталоге</p>
+        <ul class="panel-metrics">
+          <li>
+            <span class="metric-value">48+</span>
+            <span class="metric-label">Готовых позиций для показа</span>
+          </li>
+          <li>
+            <span class="metric-value">4</span>
+            <span class="metric-label">Понятные категории</span>
+          </li>
+          <li>
+            <span class="metric-value">1 min</span>
+            <span class="metric-label">Чтобы впечатлить на встрече</span>
+          </li>
+        </ul>
+        <p class="panel-note">Одинаково аккуратно выглядит на ПК и телефоне.</p>
+      </aside>
+    </section>
+
+    <section class="catalog-controls reveal">
+      <div class="control-group search-wrap">
+        <label for="searchInput">Поиск</label>
+        <input id="searchInput" type="search" placeholder="Найдите товар по названию или стилю">
+      </div>
+
+      <div class="control-group">
+        <label for="sortSelect">Сортировка</label>
+        <select id="sortSelect">
+          <option value="featured">Рекомендуемые</option>
+          <option value="price-asc">Цена: по возрастанию</option>
+          <option value="price-desc">Цена: по убыванию</option>
+          <option value="rating">По рейтингу</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="chips reveal" id="categoryChips" aria-label="Фильтр категорий"></section>
+
+    <section class="results-head reveal">
+      <p id="resultsCount">0 товаров</p>
+      <p class="results-hint">Используйте поиск и категории для точной выборки.</p>
+    </section>
+
+    <section class="catalog-grid" id="catalogGrid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    Прототип каталога для презентации: быстро, аккуратно и легко масштабировать.
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
