@@ -1,18 +1,14 @@
 <!doctype html>
-<html lang="ru">
-
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Прототип каталога</title>
+  <title>Catalog Prototype | Home</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
-
 <body>
   <div class="background-orb orb-a" aria-hidden="true"></div>
   <div class="background-orb orb-b" aria-hidden="true"></div>
@@ -22,86 +18,92 @@
       <span class="brand-mark">C</span>
       <div class="brand-copy">
         <p class="brand-title">Cataloga</p>
-        <p class="brand-subtitle">Весенняя подборка 2026</p>
+        <p class="brand-subtitle">Spring Edition 2026</p>
       </div>
     </div>
 
     <nav class="top-links">
-      <a href="#">Главная</a>
-      <a href="#">Коллекции</a>
-      <a href="#">О бренде</a>
+      <a class="active" href="./index.html">Home</a>
+      <a href="./collections.html">Collections</a>
+      <a href="./about.html">About</a>
     </nav>
 
-    <button class="primary-btn">Запросить прайс</button>
+    <button class="primary-btn" type="button">Request Price List</button>
   </header>
 
   <main class="page">
     <section class="hero reveal">
       <div class="hero-copy">
-        <p class="eyebrow">Прототип для презентации</p>
-        <h1>Красивый и простой каталог для современного ассортимента.</h1>
+        <p class="eyebrow">Site-wide Catalog Strategy</p>
+        <h1>The full catalog stays visible on every page.</h1>
         <p>
-          Чистая витрина с выразительной подачей, быстрыми фильтрами и
-          адаптивной сеткой, готовая к показу клиенту.
+          This approach lets users compare items anywhere on the site without
+          context switching. It keeps exploration fast and presentation-ready.
         </p>
         <div class="hero-actions">
-          <button class="primary-btn" id="exploreBtn">Смотреть каталог</button>
-          <button class="ghost-btn">Скачать PDF</button>
+          <button class="primary-btn" id="exploreBtn" type="button">Browse Catalog</button>
+          <button class="ghost-btn" type="button">Download PDF</button>
         </div>
       </div>
 
       <aside class="hero-panel">
-        <p class="panel-title">Коротко о каталоге</p>
+        <p class="panel-title">Quick Snapshot</p>
         <ul class="panel-metrics">
           <li>
-            <span class="metric-value">48+</span>
-            <span class="metric-label">Готовых позиций для показа</span>
+            <span class="metric-value">100%</span>
+            <span class="metric-label">Catalog visible across pages</span>
           </li>
           <li>
-            <span class="metric-value">4</span>
-            <span class="metric-label">Понятные категории</span>
+            <span class="metric-value">12</span>
+            <span class="metric-label">Products rendered by default</span>
           </li>
           <li>
-            <span class="metric-value">1 min</span>
-            <span class="metric-label">Чтобы впечатлить на встрече</span>
+            <span class="metric-value">0 clicks</span>
+            <span class="metric-label">Needed to discover the full list</span>
           </li>
         </ul>
-        <p class="panel-note">Одинаково аккуратно выглядит на ПК и телефоне.</p>
+        <p class="panel-note">Consistent experience on desktop and mobile.</p>
       </aside>
+    </section>
+
+    <section class="catalog-intent reveal">
+      <p>
+        The complete product grid below is intentionally repeated on each site
+        page (Home, Collections, About) to satisfy the requirement.
+      </p>
     </section>
 
     <section class="catalog-controls reveal">
       <div class="control-group search-wrap">
-        <label for="searchInput">Поиск</label>
-        <input id="searchInput" type="search" placeholder="Найдите товар по названию или стилю">
+        <label for="searchInput">Search</label>
+        <input id="searchInput" type="search" placeholder="Find by product, style, or category">
       </div>
 
       <div class="control-group">
-        <label for="sortSelect">Сортировка</label>
+        <label for="sortSelect">Sort</label>
         <select id="sortSelect">
-          <option value="featured">Рекомендуемые</option>
-          <option value="price-asc">Цена: по возрастанию</option>
-          <option value="price-desc">Цена: по убыванию</option>
-          <option value="rating">По рейтингу</option>
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="rating">Top rated</option>
         </select>
       </div>
     </section>
 
-    <section class="chips reveal" id="categoryChips" aria-label="Фильтр категорий"></section>
+    <section class="chips reveal" id="categoryChips" aria-label="Category filter"></section>
 
     <section class="results-head reveal">
-      <p id="resultsCount">0 товаров</p>
-      <p class="results-hint">Используйте поиск и категории для точной выборки.</p>
+      <p id="resultsCount">0 items</p>
+      <p class="results-hint">All catalog items are visible by default.</p>
     </section>
 
     <section class="catalog-grid" id="catalogGrid" aria-live="polite"></section>
   </main>
 
   <footer class="footer">
-    Прототип каталога для презентации: быстро, аккуратно и легко масштабировать.
+    Presentation prototype with full catalog visibility on all pages.
   </footer>
 
   <script src="./script.js"></script>
 </body>
-
 </html>

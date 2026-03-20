@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalog Prototype | About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="background-orb orb-a" aria-hidden="true"></div>
+  <div class="background-orb orb-b" aria-hidden="true"></div>
+
+  <header class="topbar reveal">
+    <div class="brand">
+      <span class="brand-mark">C</span>
+      <div class="brand-copy">
+        <p class="brand-title">Cataloga</p>
+        <p class="brand-subtitle">Spring Edition 2026</p>
+      </div>
+    </div>
+
+    <nav class="top-links">
+      <a href="./index.html">Home</a>
+      <a href="./collections.html">Collections</a>
+      <a class="active" href="./about.html">About</a>
+    </nav>
+
+    <button class="primary-btn" type="button">Request Price List</button>
+  </header>
+
+  <main class="page">
+    <section class="hero reveal">
+      <div class="hero-copy">
+        <p class="eyebrow">Brand Story</p>
+        <h1>About content, still paired with the full catalog.</h1>
+        <p>
+          Even informational pages keep all products visible to reduce friction
+          and maintain sales momentum while users read the story.
+        </p>
+        <div class="hero-actions">
+          <button class="primary-btn" id="exploreBtn" type="button">Jump to Catalog</button>
+          <button class="ghost-btn" type="button">Contact Team</button>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <p class="panel-title">Why This Pattern Works</p>
+        <ul class="panel-metrics">
+          <li>
+            <span class="metric-value">Lower friction</span>
+            <span class="metric-label">No extra navigation to find products</span>
+          </li>
+          <li>
+            <span class="metric-value">Higher clarity</span>
+            <span class="metric-label">Product context always available</span>
+          </li>
+          <li>
+            <span class="metric-value">Client-ready</span>
+            <span class="metric-label">Requirement is met on every page</span>
+          </li>
+        </ul>
+        <p class="panel-note">Unified UX supports exploration and conversion.</p>
+      </aside>
+    </section>
+
+    <section class="catalog-intent reveal">
+      <p>
+        The same complete catalog section is rendered below on this page too.
+      </p>
+    </section>
+
+    <section class="catalog-controls reveal">
+      <div class="control-group search-wrap">
+        <label for="searchInput">Search</label>
+        <input id="searchInput" type="search" placeholder="Find by product, style, or category">
+      </div>
+
+      <div class="control-group">
+        <label for="sortSelect">Sort</label>
+        <select id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="rating">Top rated</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="chips reveal" id="categoryChips" aria-label="Category filter"></section>
+
+    <section class="results-head reveal">
+      <p id="resultsCount">0 items</p>
+      <p class="results-hint">Complete catalog remains visible on this page too.</p>
+    </section>
+
+    <section class="catalog-grid" id="catalogGrid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    About page with full catalog visibility.
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

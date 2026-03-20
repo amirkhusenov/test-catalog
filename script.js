@@ -2,7 +2,7 @@ const products = [
   {
     id: 1,
     name: "Arc Floor Lamp",
-    category: "Освещение",
+    category: "Lighting",
     price: 189,
     rating: 4.8,
     description: "Soft ambient glow with a slim sculptural frame.",
@@ -12,7 +12,7 @@ const products = [
   {
     id: 2,
     name: "Linen Loop Chair",
-    category: "Мебель",
+    category: "Furniture",
     price: 420,
     rating: 4.9,
     description: "Comfort-first lounge chair with textured upholstery.",
@@ -22,7 +22,7 @@ const products = [
   {
     id: 3,
     name: "Pebble Side Table",
-    category: "Мебель",
+    category: "Furniture",
     price: 239,
     rating: 4.6,
     description: "Rounded silhouette that fits compact spaces.",
@@ -32,7 +32,7 @@ const products = [
   {
     id: 4,
     name: "Sierra Wool Throw",
-    category: "Текстиль",
+    category: "Textile",
     price: 96,
     rating: 4.7,
     description: "Warm layered texture for modern interiors.",
@@ -42,7 +42,7 @@ const products = [
   {
     id: 5,
     name: "Echo Glass Vase",
-    category: "Декор",
+    category: "Decor",
     price: 78,
     rating: 4.5,
     description: "Minimal translucent vase with hand-finished edge.",
@@ -52,7 +52,7 @@ const products = [
   {
     id: 6,
     name: "Ridge Pendant",
-    category: "Освещение",
+    category: "Lighting",
     price: 168,
     rating: 4.7,
     description: "Linear pendant for dining tables and kitchen islands.",
@@ -62,7 +62,7 @@ const products = [
   {
     id: 7,
     name: "Frame Wall Mirror",
-    category: "Декор",
+    category: "Decor",
     price: 155,
     rating: 4.6,
     description: "Clean edge mirror that enlarges bright rooms.",
@@ -72,7 +72,7 @@ const products = [
   {
     id: 8,
     name: "Nova Dining Chair",
-    category: "Мебель",
+    category: "Furniture",
     price: 210,
     rating: 4.8,
     description: "Stack-friendly chair with matte powder coating.",
@@ -82,7 +82,7 @@ const products = [
   {
     id: 9,
     name: "Cotton Stripe Set",
-    category: "Текстиль",
+    category: "Textile",
     price: 84,
     rating: 4.4,
     description: "Cushion set with balanced neutral stripe rhythm.",
@@ -92,7 +92,7 @@ const products = [
   {
     id: 10,
     name: "Halo Desk Lamp",
-    category: "Освещение",
+    category: "Lighting",
     price: 112,
     rating: 4.5,
     description: "Adjustable warm light for focused work moments.",
@@ -102,7 +102,7 @@ const products = [
   {
     id: 11,
     name: "Mono Shelf Unit",
-    category: "Мебель",
+    category: "Furniture",
     price: 360,
     rating: 4.9,
     description: "Modular open shelving with balanced proportions.",
@@ -112,7 +112,7 @@ const products = [
   {
     id: 12,
     name: "Stone Candle Tray",
-    category: "Декор",
+    category: "Decor",
     price: 62,
     rating: 4.3,
     description: "Cast tray that grounds decor with subtle depth.",
@@ -123,7 +123,7 @@ const products = [
 
 const state = {
   query: "",
-  category: "Все",
+  category: "All",
   sort: "featured"
 };
 
@@ -135,7 +135,7 @@ const sortSelectEl = document.getElementById("sortSelect");
 const exploreBtnEl = document.getElementById("exploreBtn");
 
 function money(value) {
-  return new Intl.NumberFormat("ru-RU", {
+  return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
     maximumFractionDigits: 0
@@ -143,25 +143,14 @@ function money(value) {
 }
 
 function categories() {
-  return ["Все", ...new Set(products.map((item) => item.category))];
-}
-
-function productWord(count) {
-  const mod10 = count % 10;
-  const mod100 = count % 100;
-
-  if (mod10 === 1 && mod100 !== 11) {
-    return "товар";
-  }
-
-  if ([2, 3, 4].includes(mod10) && ![12, 13, 14].includes(mod100)) {
-    return "товара";
-  }
-
-  return "товаров";
+  return ["All", ...new Set(products.map((item) => item.category))];
 }
 
 function renderChips() {
+  if (!categoryChipsEl) {
+    return;
+  }
+
   categoryChipsEl.innerHTML = "";
 
   categories().forEach((category) => {
@@ -188,7 +177,7 @@ function visibleProducts() {
   const query = state.query.trim().toLowerCase();
 
   let items = products.filter((item) => {
-    const categoryMatch = state.category === "Все" || item.category === state.category;
+    const categoryMatch = state.category === "All" || item.category === state.category;
 
     if (!categoryMatch) {
       return false;
@@ -226,14 +215,19 @@ function visibleProducts() {
 }
 
 function renderProducts() {
+  if (!catalogGridEl || !resultsCountEl) {
+    return;
+  }
+
   const list = visibleProducts();
-  resultsCountEl.textContent = `${list.length} ${productWord(list.length)}`;
+  const itemText = list.length === 1 ? "item" : "items";
+  resultsCountEl.textContent = `${list.length} ${itemText}`;
 
   if (!list.length) {
     catalogGridEl.innerHTML = `
-        <article class="empty-state">
-        <h3>Ничего не найдено</h3>
-        <p>Попробуйте другой запрос или выберите другую категорию.</p>
+      <article class="empty-state">
+        <h3>No products found</h3>
+        <p>Try another keyword or choose a different category.</p>
       </article>
     `;
     return;
@@ -246,13 +240,13 @@ function renderProducts() {
           <div class="card-media" style="background:linear-gradient(130deg, ${item.colorA}, ${item.colorB})"></div>
           <div class="card-meta">
             <span class="badge">${item.category}</span>
-            <span class="rating">★ ${item.rating.toFixed(1)}</span>
+            <span class="rating">* ${item.rating.toFixed(1)}</span>
           </div>
           <h3 class="card-title">${item.name}</h3>
           <p class="card-description">${item.description}</p>
           <div class="card-bottom">
             <span class="price">${money(item.price)}</span>
-            <button class="mini-btn" type="button">Подробнее</button>
+            <button class="mini-btn" type="button">View</button>
           </div>
         </article>
       `
@@ -261,23 +255,34 @@ function renderProducts() {
 }
 
 function setupControls() {
-  searchInputEl.addEventListener("input", (event) => {
-    state.query = event.target.value || "";
-    renderProducts();
-  });
+  if (searchInputEl) {
+    searchInputEl.addEventListener("input", (event) => {
+      state.query = event.target.value || "";
+      renderProducts();
+    });
+  }
 
-  sortSelectEl.addEventListener("change", (event) => {
-    state.sort = event.target.value;
-    renderProducts();
-  });
+  if (sortSelectEl) {
+    sortSelectEl.addEventListener("change", (event) => {
+      state.sort = event.target.value;
+      renderProducts();
+    });
+  }
 
-  exploreBtnEl.addEventListener("click", () => {
-    categoryChipsEl.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
+  if (exploreBtnEl && categoryChipsEl) {
+    exploreBtnEl.addEventListener("click", () => {
+      categoryChipsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
 }
 
 function setupReveal() {
   const sections = document.querySelectorAll(".reveal");
+
+  if (!sections.length) {
+    return;
+  }
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
